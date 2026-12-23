@@ -1,4 +1,4 @@
-# ZeroLog Backup (working title)
+# ZeroLog Backup
 
 > **This software protects nothing yet.** It cannot create a backup and it cannot restore one. There is no release. Keep the backup you have.
 
@@ -18,7 +18,7 @@ This repository contains documents only. The code is written in a private reposi
 - Scheduled restore tests, with the date of the last success next to each VM.
 - A malware scan of restore points on an isolated host. It never changes a backup.
 
-Proxmox VE 9.3 is the oldest version it will support. It has to work without internet access. A paid edition, a mandatory account, telemetry, and a license server are not planned.
+Proxmox VE 9.3 is the oldest version it will support. It has to work without internet access. A paid edition, a mandatory account, telemetry, and a license server are not planned. A hosted console may be offered later. It would be optional and may cost money. The [roadmap](ROADMAP.md) says what it could and could not do.
 
 ## Taking part
 

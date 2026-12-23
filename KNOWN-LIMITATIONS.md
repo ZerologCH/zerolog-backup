@@ -27,4 +27,5 @@ These limits remain when the planned work is finished.
 - Isolating a VM stops further spread. It does not undo what happened before.
 - A restore from which malware was removed keeps a residual risk. Restoring an older point without findings is the better choice.
 - Single records cannot be deleted from immutable backups. They disappear when the restore point expires or its key is destroyed. After a restore, later deletions have to be repeated.
+- If you connect a node to a hosted console, its operator sees names, versions, plans, times, sizes, the share of changed data, results, and the network address of the node. Somebody who takes over that console sees the same and can cancel or delay backups. The goal is that they can neither delete backups nor read them. The console does not exist yet, so this is not proven.
 - A backup on the same physical storage as the VM is no backup. The software can warn about it, but it cannot always detect it.
