@@ -1,32 +1,17 @@
-# Status
+# Development status
 
-As of 23 December 2026.
+30 December 2026 · [Roadmap](ROADMAP.md) · [Known limitations](KNOWN-LIMITATIONS.md)
 
-- Current gate: G0, feasibility. No gate has been passed.
-- Usable for real backups: no
-- Tests on a real Proxmox VE system: none so far
+The builds described here are private. No public release is available. The first working version still needs the recovery and reliability evidence listed in the roadmap.
 
-The code named below is not public yet.
+## What we tested
 
-## Written, tested only in isolation
+- **Windows.** Preview 2 went through an upgrade, file backup and restore, cancellation, a disconnected destination and a locked file. The installer is unsigned. Preview 3 builds successfully. Its complete desktop workflow still needs testing.
+- **Console.** Pairing tests have used a Windows test client. The desktop controls and remote schedule management need separate end-to-end checks.
+- **Proxmox VE 9.3.** On 29 December, nine scenarios passed on a disposable, nested host. We restored both the full and incremental states of a running Debian guest. Tests included a database under write load with and without a guest agent, multiple disks and EFI, interrupted writes, a full destination and fallback to a full read after a stop/start or rollback.
+- **Storage.** The project has encryption test vectors, a local repository implementation and tests for interrupted writes. Simulated failures cannot establish what happens when physical storage loses power.
+- **Scanning.** The offline prototype has been tested with synthetic rules. Its detection rate on real malware remains unverified.
 
-- The formats of the repository as a Rust library: chunks, manifests, keys, and the signed list of trusted signers. The tests use a stand-in for the cryptography.
-- A model of the commit protocol. A program searches the possible orders of events for one that loses data.
-- A guard that refuses to write to any storage the operator has not allowed. It has only seen test directories.
-- Components of the web console, with invented data.
-- A test plan for the Backup Provider API of Proxmox VE. None of its tests has run.
+## Next checks
 
-## In progress, not finished or not reviewed
-
-- A signed mark that lets a recovery detect when storage hands out an outdated list of trusted signers
-- A repository on a local file system, with tests that stop it at every step of a write
-- The scheduler as a library
-- Interfaces for malware scanners. There is no scanner behind them.
-- The screens of the web console, still with invented data
-
-## Missing before the first backup of a test VM
-
-1. The test VM with Proxmox VE, and the first tests of the Backup Provider API in it
-2. Real encryption with an established library, and published test vectors
-3. The part that runs on the Proxmox VE node and reads the disks of a VM
-4. A restore that is compared with the original byte by byte
+Reproduce the Windows folder removal issue, measure backup and verification separately, and test the revised desktop workflow. For Proxmox, the remaining work includes network isolation, broader recovery drills and independent recovery on a clean machine. The roadmap tracks each requirement separately.

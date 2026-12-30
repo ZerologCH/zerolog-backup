@@ -1,10 +1,10 @@
 # ZeroLog Backup
 
-> **This software protects nothing yet.** It cannot create a backup and it cannot restore one. There is no release. Keep the backup you have.
+> **No public release yet.** Internal builds have backed up and restored test data. Keep your existing backup system in place.
 
-ZeroLog Backup is meant to become a self-hosted backup and recovery tool for Proxmox VE, with a backend in Rust and a web console in TypeScript. It is free, and all code of the project will be under MIT.
+ZeroLog Backup is a self-hosted backup and recovery project for Proxmox VE and Windows. Development includes a Rust backend, a Windows desktop app and an optional web console.
 
-This repository contains documents only. The code is written in a private repository and will be published here once its first parts are merged and reviewed. The project may also stop after its first gates, the roadmap says when that is decided.
+This repository contains documentation. The implementation and preview installers are still private. We plan to publish the project code under MIT.
 
 - [STATUS.md](STATUS.md) says what exists today and what does not.
 - [ROADMAP.md](ROADMAP.md) lists the steps up to a stable version and the evidence each one needs.
@@ -12,6 +12,7 @@ This repository contains documents only. The code is written in a private reposi
 
 ## Goals
 
+- Windows file and folder backup, followed by whole-device recovery.
 - Full and incremental backups of Proxmox VE guests without an agent inside the guest. Each node needs a package.
 - Encrypted and deduplicated repositories in a documented format. A standalone command-line tool can read them without the management server.
 - Restore of a whole VM or of a single disk.
