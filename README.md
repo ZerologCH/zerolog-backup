@@ -21,6 +21,10 @@ This repository contains documentation. The implementation and preview installer
 
 Proxmox VE 9.3 is the oldest version it will support. It has to work without internet access. A paid edition, a mandatory account, telemetry, and a license server are not planned. A hosted console may be offered later. It would be optional and may cost money. The [roadmap](ROADMAP.md) says what it could and could not do.
 
+## Related project
+
+[ZeroLog Protection](https://github.com/ZerologCH/zerolog-protection) is our self-hosted malware scanner, also before its first release. It is planned as the scanner for restore points. The two are not connected today.
+
 ## Taking part
 
 Questions about the design and reports about backups of Proxmox VE that went wrong are useful now. [CONTRIBUTING.md](CONTRIBUTING.md) says how. Report security problems as described in [SECURITY.md](SECURITY.md).
